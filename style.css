@@ -100,7 +100,7 @@ background-size: 300px;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Consolas, monospace; /* Cleaner, modern font */
+    font-family: 'Segoe UI', Consolas, monospace;
 }
 
 body {
@@ -108,10 +108,9 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background: #0d0d0d; /* Deep professional black */
+    background: #0d0d0d;
 }
 
-/* Main Container */
 .scan {
     position: relative;
     display: flex;
@@ -119,38 +118,42 @@ body {
     align-items: center;
 }
 
-/* 1. The Base Fingerprint */
+/* 1. Base Fingerprint (Faded Background) */
 .scan .fingerprint {
     position: relative;
     width: 300px;
     height: 380px;
     background: url(fingerPrint_01.png);
     background-size: 300px;
-    opacity: 0.5; /* Slightly visible base */
+    opacity: 0.5;
+    cursor: pointer; /* Shows hand icon to indicate clickability */
 }
 
-/* 2. The Scanned (Filled) Fingerprint */
+/* 2. The Filled Fingerprint (Hidden by default) */
 .scan .fingerprint::before {
     content: '';
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    height: 100%;
+    height: 0%; /* Start empty */
     background: url(fingerPrint_02.png);
     background-size: 300px;
-    animation: animate-scan 4s ease-in-out infinite;
-    /* Soft fade mask for a premium look */
-    -webkit-mask-image: linear-gradient(to bottom, transparent 5%, black 40%, black 70%, transparent 95%);
-    mask-image: linear-gradient(to bottom, transparent 5%, black 40%, black 70%, transparent 95%);
+    transition: height 3s ease-in-out; /* Smooth fill over 3 seconds */
 }
 
-@keyframes animate-scan {
-    0%, 100% { height: 0%; }
-    50% { height: 100%; }
+/* 3. ACTIVE STATE: When clicked, fill the fingerprint */
+.scan .fingerprint.active::before {
+    height: 100%;
 }
 
-/* 3. The Laser Beam (Upgraded) */
+/* 4. SUCCESS STATE: Turn Green after scan */
+.scan .fingerprint.success::before {
+    height: 100%;
+    filter: sepia(100%) hue-rotate(80deg) saturate(300%); /* Turns Blue -> Green */
+}
+
+/* 5. The Scanning Line (Hidden by default) */
 .scan .fingerprint::after {
     content: '';
     position: absolute;
@@ -160,18 +163,22 @@ body {
     height: 8px;
     background: #3fefef;
     border-radius: 8px;
-    /* Stronger, cleaner glow */
-    box-shadow: 0 0 15px #3fefef, 0 0 40px #0088cc; 
-    animation: animate-line 4s ease-in-out infinite;
+    box-shadow: 0 0 15px #3fefef, 0 0 40px #0088cc;
+    display: none; /* Hidden until clicked */
+}
+
+/* 6. Show and Animate Line ONLY when Active */
+.scan .fingerprint.active::after {
+    display: block;
+    animation: animate-line 3s ease-in-out forwards;
 }
 
 @keyframes animate-line {
-    0%, 100% { top: 0%; }
-    50% { top: 100%; }
+    0% { top: 0%; }
+    100% { top: 100%; }
 }
 
-/* 4. Rotating Radar Ring (New "High Level" Feature) */
-/* This adds a subtle rotating circle around the fingerprint */
+/* 7. Rotating Radar Ring */
 .scan::before {
     content: '';
     position: absolute;
@@ -182,10 +189,10 @@ body {
     height: 340px;
     border: 2px solid rgba(63, 239, 239, 0.2);
     border-radius: 50%;
-    border-top: 2px solid #3fefef; /* Only one side lit up */
+    border-top: 2px solid #3fefef;
     border-bottom: 2px solid #3fefef;
     animation: rotate-ring 6s linear infinite;
-    pointer-events: none; /* Let clicks pass through */
+    pointer-events: none;
 }
 
 @keyframes rotate-ring {
@@ -193,18 +200,13 @@ body {
     100% { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
-/* 5. The Text */
+/* 8. Text Styles */
 .scan h3 {
     text-transform: uppercase;
     font-size: 1.5em;
-    letter-spacing: 4px; /* Wider spacing looks more expensive */
+    letter-spacing: 4px;
     margin-top: 25px;
     color: #3fefef;
     filter: drop-shadow(0 0 10px rgba(63, 239, 239, 0.5));
-    animation: pulse-text 1.5s ease-in-out infinite;
-}
-
-@keyframes pulse-text {
-    0%, 100% { opacity: 0.3; }
-    50% { opacity: 1; }
+    transition: color 0.3s;
 }

@@ -18,27 +18,91 @@
 
  -->
 
- <!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Futuristic Identity Scanner</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    
+    <title>Fingerprint Lock</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
     <div class="scan">
-        <div class="fingerprint"></div>
-        
-        <h3>Scanning...</h3>
+        <div class="fingerprint" id="fingerprintBtn"></div>
+        <h3 id="statusText">Hold to Scan</h3>
     </div>
 
+    <script>
+        const finger = document.getElementById('fingerprintBtn');
+        const text = document.getElementById('statusText');
+        let timer;
+
+        // When user presses down
+        finger.addEventListener('mousedown', () => {
+            finger.classList.add('active'); // Start animation
+            text.innerText = "Scanning...";
+            
+            // Wait 3 seconds then grant access
+            timer = setTimeout(() => {
+                finger.classList.remove('active');
+                finger.classList.add('success'); // Show green
+                text.innerText = "Access Granted";
+                text.style.color = "#0f0";
+            }, 3000);
+        });
+
+        // When user lets go early
+        finger.addEventListener('mouseup', () => {
+            clearTimeout(timer); // Stop the success timer
+            if (text.innerText !== "Access Granted") {
+                finger.classList.remove('active');
+                text.innerText = "Hold to Scan";
+            }
+        });
+    </script>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fingerprint Lock</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scan">
+        <div class="fingerprint" id="fingerprintBtn"></div>
+        <h3 id="statusText">Hold to Scan</h3>
+    </div>
+
+    <script>
+        const finger = document.getElementById('fingerprintBtn');
+        const text = document.getElementById('statusText');
+        let timer;
+
+        // When user presses down
+        finger.addEventListener('mousedown', () => {
+            finger.classList.add('active'); // Start animation
+            text.innerText = "Scanning...";
+            
+            // Wait 3 seconds then grant access
+            timer = setTimeout(() => {
+                finger.classList.remove('active');
+                finger.classList.add('success'); // Show green
+                text.innerText = "Access Granted";
+                text.style.color = "#0f0";
+            }, 3000);
+        });
+
+        // When user lets go early
+        finger.addEventListener('mouseup', () => {
+            clearTimeout(timer); // Stop the success timer
+            if (text.innerText !== "Access Granted") {
+                finger.classList.remove('active');
+                text.innerText = "Hold to Scan";
+            }
+        });
+    </script>
 </body>
 </html>
